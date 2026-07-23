@@ -1,11 +1,14 @@
 package com.fatima.courseplanner.service;
+
 import com.fatima.courseplanner.model.Course;
-import org.springframework.stereotype.Service;
-import java.util.List;
 import com.fatima.courseplanner.repository.CourseRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class CourseService {
+
     private final CourseRepository courseRepository;
 
     public CourseService(CourseRepository courseRepository) {
@@ -20,22 +23,22 @@ public class CourseService {
         return courseRepository.save(course);
     }
 
-    public Course getCourseByCode(String code) {
-        return courseRepository.findById(code).orElse(null);
+    public Course getCourseById(Long id) {
+        return courseRepository.findById(id).orElse(null);
     }
 
-
-    public String deleteCourse(String code) {
-        if (courseRepository.existsById(code)) {
-            courseRepository.deleteById(code);
+    public String deleteCourse(Long id) {
+        if (courseRepository.existsById(id)) {
+            courseRepository.deleteById(id);
             return "Course deleted";
         }
 
         return "Course not found";
     }
 
-    public Course updateCourse(String code, Course updatedCourse) {
-        if (courseRepository.existsById(code)) {
+    public Course updateCourse(Long id, Course updatedCourse) {
+        if (courseRepository.existsById(id)) {
+            updatedCourse.setId(id);
             return courseRepository.save(updatedCourse);
         }
 

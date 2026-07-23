@@ -25,17 +25,19 @@ public class CourseController {
     public String getMajor(){
         return "Computer Science";
     }
-    @GetMapping("/courses/{code}")
-    public Course getCourseByCode(@PathVariable String code){
-        return courseService.getCourseByCode(code);
+
+    @GetMapping("/courses/{id}")
+    public Course getCourseById(@PathVariable Long id){
+        return courseService.getCourseById(id);
     }
-    @DeleteMapping("/courses/{code}")
-    public String deleteCourse(@PathVariable String code){
-        return courseService.deleteCourse(code);
+    @DeleteMapping("/courses/{id}")
+    public String deleteCourse(@PathVariable Long id){
+        return courseService.deleteCourse(id);
     }
-    @PutMapping("/courses/{code}")
-    public Course updateCourse(@PathVariable String code, @RequestBody Course updatedCourse){
-        return courseService.updateCourse(code, updatedCourse);
+
+    @PutMapping("/courses/{id}")
+    public Course updateCourse(@PathVariable Long id, @RequestBody Course course){
+        return courseService.updateCourse(id, course);
     }
     private final CourseService courseService;
     public CourseController(CourseService courseService){
