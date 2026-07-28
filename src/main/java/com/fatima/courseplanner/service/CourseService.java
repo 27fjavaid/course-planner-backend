@@ -3,6 +3,7 @@ package com.fatima.courseplanner.service;
 import com.fatima.courseplanner.model.Course;
 import com.fatima.courseplanner.repository.CourseRepository;
 import org.springframework.stereotype.Service;
+import com.fatima.courseplanner.model.User;
 
 import java.util.List;
 
@@ -15,8 +16,8 @@ public class CourseService {
         this.courseRepository = courseRepository;
     }
 
-    public List<Course> getCourses() {
-        return courseRepository.findAll();
+    public List<Course> getCourses(User user) {
+        return courseRepository.findByUser(user);
     }
 
     public Course addCourse(Course course) {

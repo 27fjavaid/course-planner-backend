@@ -10,15 +10,37 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import com.fatima.courseplanner.service.CourseService;
+import com.fatima.courseplanner.model.User;
+import com.fatima.courseplanner.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
 public class CourseController {
-    @GetMapping("/courses")//when someone sends a GET request call this method
-    public List<Course> getCourses(){
-        return courseService.getCourses();
+    @GetMapping("/courses")
+    public List<Course> getCourses() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String email = authentication.getName();
+
+        User user = userRepository.findByEmail(email).orElseThrow();
+
+        return courseService.getCourses(user);
     }
-    @PostMapping("/courses")//add a course
-    public Course addCourse(@RequestBody Course course){
+    @PostMapping("/courses")
+    public Course addCourse(@RequestBody Course course) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String email = authentication.getName();
+
+        User user = userRepository.findByEmail(email).orElseThrow();
+
+        course.setUser(user);
+
         return courseService.addCourse(course);
     }
     @GetMapping("/major")
@@ -40,9 +62,12 @@ public class CourseController {
         return courseService.updateCourse(id, course);
     }
     private final CourseService courseService;
-    public CourseController(CourseService courseService){
-        this.courseService = courseService;
-    }
+    private final UserRepository userRepository;
 
+    public CourseController(CourseService courseService,
+                            UserRepository userRepository) {
+        this.courseService = courseService;
+        this.userRepository = userRepository;
+    }
 
 }
